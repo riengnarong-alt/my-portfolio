@@ -334,28 +334,46 @@ nav .wrap {
   visibility: visible;
 }
 .logo {
-  display: flex;
+  position: relative;
+  display: grid;
   flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 60px;
-  height: 60px;
-  text-decoration: none;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border: 2px solid transparent;
   border-radius: 50%;
-  overflow: hidden;
-  background: var(--navy);
-  border: 2px solid rgba(125, 211, 252, 0.65);
-  box-shadow: 0 0 0 3px rgba(57, 124, 246, 0.14);
+  background:
+    linear-gradient(145deg, #14253f, #07101f) padding-box,
+    conic-gradient(from 135deg, #22d3ee, #2563eb, #7dd3fc, #2563eb, #22d3ee) border-box;
+  box-shadow:
+    0 0 0 3px rgba(57, 124, 246, 0.13),
+    0 0 18px rgba(34, 211, 238, 0.2);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.logo::before {
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 26%, #1a3153, #091323 72%);
+  content: "";
 }
 .logo img {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 90%;
   height: 90%;
   object-fit: contain;
-  object-position: center;
   border-radius: 50%;
-  background: #fff;
-  transform: none;
+  filter: drop-shadow(0 0 5px rgba(34, 211, 238, 0.22));
+}
+.logo:hover {
+  transform: translateY(-1px) scale(1.04);
+  box-shadow:
+    0 0 0 3px rgba(57, 124, 246, 0.2),
+    0 0 24px rgba(34, 211, 238, 0.32);
 }
 nav ul {
   display: flex;
@@ -884,9 +902,6 @@ h1 {
 }
 .card .ic.skill-logo-icon {
   background: transparent;
-}
-.card .ic.windows-server-icon {
-  background: #fff;
 }
 .card .ic.skill-logo-icon img {
   width: 100%;
@@ -1882,6 +1897,50 @@ textarea {
   border-color: #93c5fd;
   transform: translateY(-2px);
 }
+.links a.contact-card {
+  box-sizing: border-box;
+  height: 72px;
+  min-height: 48px;
+  padding: 12px 16px;
+  gap: 12px;
+  color: var(--text-primary);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.links a.contact-card:hover {
+  border-color: var(--blue);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.16);
+  transform: translateY(-2px);
+}
+.links a.contact-card:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 3px;
+}
+.contact-card .contact-icon {
+  display: block;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+}
+.links a.contact-card span {
+  min-width: 0;
+  overflow: hidden;
+  font-size: inherit;
+  text-overflow: ellipsis;
+  color: var(--text-primary);
+}
+.contact-card .github-icon {
+  color: #24292f;
+}
+body:not(.light-mode) .contact-card .github-icon {
+  color: #ffffff;
+}
 .links img {
   flex: 0 0 36px;
   width: 36px;
@@ -2080,9 +2139,6 @@ body.light-mode {
 body.light-mode .alt {
   background:
     linear-gradient(120deg, rgba(231, 240, 255, 0.96), rgba(246, 249, 253, 0.96) 55%, rgba(231, 247, 243, 0.92));
-}
-body.light-mode .logo {
-  color: var(--navy);
 }
 body.light-mode nav ul a {
   color: var(--ink);
@@ -2461,7 +2517,7 @@ body.intro-active {
     margin-top: 10px;
   }
 }
-@media (max-width: 520px) {
+@media (max-width: 359px) {
   .links {
     grid-template-columns: 1fr;
   }
@@ -3121,8 +3177,9 @@ body .links a.dashboard-cta:hover {
   box-shadow: 0 12px 24px rgba(37, 99, 235, 0.3);
 }
 
-body:not(.light-mode) .logo {
-  background: var(--navy2);
+body:not(.light-mode) .links a.contact-card:hover,
+body.light-mode .links a.contact-card:hover {
+  border-color: var(--blue);
 }
 
 body:not(.light-mode) :focus-visible {

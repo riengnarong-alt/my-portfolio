@@ -95,8 +95,11 @@ const khmerText = {
   "contact.message": "សារ",
   "contact.send": "ផ្ញើសារ",
   "contact.dashboard": "ចុចទីនេះដើម្បីមើលផ្ទាំងគ្រប់គ្រងរបស់ខ្ញុំ",
+  "contact.github": "GitHub",
   "contact.linkedin": "LinkedIn",
   "contact.telegram": "តេឡេក្រាម",
+  "contact.facebook": "Facebook",
+  "contact.instagram": "Instagram",
   "footer.role": "និស្សិតគ្រប់គ្រងប្រព័ន្ធបណ្តាញ និងសន្តិសុខសាយប័រ",
 };
 const originalText = new Map();
