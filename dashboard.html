@@ -115,7 +115,7 @@
         </header>
 
         <main class="dashboard-main">
-          <section class="intro" id="overview" aria-labelledby="page-title">
+          <section class="intro" id="overview" aria-labelledby="page-title" data-dashboard-view="overview">
             <p class="eyebrow" data-ui="eyebrow">Learning in public</p>
             <h1 id="page-title">Learning Dashboard</h1>
             <p class="intro-copy" data-ui="intro"></p>
@@ -126,10 +126,10 @@
           </p>
 
           <div class="dashboard-content" id="dashboard-content" hidden>
-            <section class="kpi-grid" id="kpi-grid" aria-label="Key learning indicators"></section>
+            <section class="kpi-grid" id="kpi-grid" aria-label="Key learning indicators" data-dashboard-view="overview"></section>
 
-            <div class="content-grid">
-              <section class="glass-card" id="skills" aria-labelledby="skills-title">
+            <div class="content-grid" id="dashboard-section-grid">
+              <section class="glass-card" id="skills" aria-labelledby="skills-title" data-dashboard-view="skills">
                 <div class="section-heading">
                   <p class="eyebrow" data-ui="skillsEyebrow"></p>
                   <h2 id="skills-title" data-heading="skills"></h2>
@@ -137,7 +137,7 @@
                 <div class="skills-list" id="skills-list"></div>
               </section>
 
-              <section class="glass-card" id="certificates" aria-labelledby="certificates-title">
+              <section class="glass-card" id="certificates" aria-labelledby="certificates-title" data-dashboard-view="certificates">
                 <div class="section-heading">
                   <p class="eyebrow" data-ui="certificatesEyebrow"></p>
                   <h2 id="certificates-title" data-heading="certificates"></h2>
@@ -145,7 +145,7 @@
                 <ol class="timeline" id="certificates-list"></ol>
               </section>
 
-              <section class="glass-card wide-card" id="projects" aria-labelledby="projects-title">
+              <section class="glass-card wide-card" id="projects" aria-labelledby="projects-title" data-dashboard-view="projects">
                 <div class="section-heading">
                   <p class="eyebrow" data-ui="projectsEyebrow"></p>
                   <h2 id="projects-title" data-heading="projects"></h2>
@@ -153,7 +153,7 @@
                 <div class="project-grid" id="projects-grid"></div>
               </section>
 
-              <section class="glass-card wide-card" id="roadmap" aria-labelledby="roadmap-title">
+              <section class="glass-card wide-card" id="roadmap" aria-labelledby="roadmap-title" data-dashboard-view="roadmap">
                 <div class="section-heading">
                   <p class="eyebrow" data-ui="roadmapEyebrow"></p>
                   <h2 id="roadmap-title" data-heading="roadmap"></h2>
@@ -161,7 +161,7 @@
                 <ol class="roadmap" id="roadmap-list"></ol>
               </section>
 
-              <section class="glass-card wide-card" id="topology" aria-labelledby="topology-title">
+              <section class="glass-card wide-card" id="topology" aria-labelledby="topology-title" data-dashboard-view="topology">
                 <div class="section-heading">
                   <p class="eyebrow" data-ui="topologyEyebrow"></p>
                   <h2 id="topology-title" data-heading="topology"></h2>
@@ -170,7 +170,7 @@
                 <figure class="topology-figure" id="topology-figure"></figure>
               </section>
 
-              <section class="glass-card wide-card" id="hardening" aria-labelledby="hardening-title">
+              <section class="glass-card wide-card" id="hardening" aria-labelledby="hardening-title" data-dashboard-view="hardening">
                 <div class="section-heading">
                   <p class="eyebrow" data-ui="hardeningEyebrow"></p>
                   <h2 id="hardening-title" data-heading="hardening"></h2>

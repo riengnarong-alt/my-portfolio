@@ -11,8 +11,8 @@ const colorSchemePreference = window.matchMedia("(prefers-color-scheme: light)")
 let dashboardData;
 let currentLanguage = "en";
 let observer;
-let navObserver;
 let savedTheme = null;
+let activeView = "overview";
 
 try {
   const theme = localStorage.getItem("portfolio-theme");
@@ -277,30 +277,40 @@ const renderHardening = () => {
   });
 };
 
-const observeNavigation = () => {
-  if (navObserver) navObserver.disconnect();
-  if (!("IntersectionObserver" in window)) return;
-  const links = [...document.querySelectorAll(".nav-link")];
-  navObserver = new IntersectionObserver(
-    (entries) => {
-      const current = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((first, second) => first.boundingClientRect.top - second.boundingClientRect.top)[0];
-      if (!current) return;
-      links.forEach((link) => {
-        if (link.hash === `#${current.target.id}`) {
-          link.setAttribute("aria-current", "location");
-        } else {
-          link.removeAttribute("aria-current");
-        }
-      });
-    },
-    { rootMargin: "-12% 0px -70% 0px", threshold: 0 },
-  );
-  links.forEach((link) => {
-    const section = document.querySelector(link.hash);
-    if (section) navObserver.observe(section);
+const showDashboardView = (view, updateHash = false) => {
+  const availableViews = new Set([
+    "overview",
+    "skills",
+    "certificates",
+    "projects",
+    "roadmap",
+    "topology",
+    "hardening",
+  ]);
+  activeView = availableViews.has(view) ? view : "overview";
+
+  document.querySelectorAll("[data-dashboard-view]").forEach((element) => {
+    element.hidden = element.dataset.dashboardView !== activeView;
   });
+
+  const sectionGrid = $("#dashboard-section-grid");
+  sectionGrid.classList.toggle("single-view", activeView !== "overview");
+  sectionGrid.hidden = activeView === "overview";
+
+  document.querySelectorAll(".nav-link").forEach((link) => {
+    if (link.hash === `#${activeView}`) {
+      link.setAttribute("aria-current", "location");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+
+  if (updateHash) {
+    history.replaceState(null, "", `#${activeView}`);
+  }
+
+  window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "auto" : "smooth" });
+  observeAnimations();
 };
 
 const renderDashboard = () => {
@@ -316,8 +326,7 @@ const renderDashboard = () => {
   renderHardening();
   loadStatus.hidden = true;
   content.hidden = false;
-  observeAnimations();
-  observeNavigation();
+  showDashboardView(activeView);
 };
 
 const observeAnimations = () => {
@@ -365,6 +374,17 @@ languageButtons.forEach((button) => {
   button.addEventListener("click", () => setLanguage(button.dataset.language));
 });
 
+document.querySelectorAll(".nav-link").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    showDashboardView(link.hash.slice(1), true);
+  });
+});
+
+window.addEventListener("hashchange", () => {
+  showDashboardView(window.location.hash.slice(1));
+});
+
 sidebarToggle.addEventListener("click", () => {
   appShell.classList.toggle("is-collapsed");
   updateSidebarToggle();
@@ -377,6 +397,7 @@ fetch("./data.json", { credentials: "same-origin" })
   })
   .then((data) => {
     dashboardData = data;
+    activeView = window.location.hash.slice(1) || "overview";
     renderDashboard();
   })
   .catch((error) => {

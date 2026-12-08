@@ -641,6 +641,20 @@ h1 {
   gap: 15px;
 }
 
+.content-grid.single-view {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.content-grid.single-view .glass-card {
+  grid-column: 1;
+  width: 100%;
+}
+
+.dashboard-content [hidden],
+.intro[hidden] {
+  display: none !important;
+}
+
 .glass-card {
   padding: 20px;
   scroll-margin-top: 105px;
